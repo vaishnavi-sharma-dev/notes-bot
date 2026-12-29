@@ -1,38 +1,78 @@
 # Notes Bot
 
-Upload your class notes as a PDF and ask questions about them. Every answer comes from the
-notes and shows its page number. If something isn't in the notes, the bot says so.
+Ask questions about your class notes. Upload a PDF, type a question, and get an answer from your
+own notes with the page number, so you can check it.
 
 **Made with:** Python, LangChain, Gemini and Streamlit
 
-## How it works
+## What it does
 
-1. **Read:** take the text out of each page of the PDF.
-2. **Search:** find the 2 pages closest in meaning to the question.
-3. **Answer:** give those pages to Gemini and ask it to answer only from them.
-
-This method is called RAG (Retrieval-Augmented Generation): search first, then answer.
+- **Answers from your notes.** Gemini is told to use only the pages the bot found.
+- **Shows the page.** Answers end with the page they came from, like (Page 3).
+- **Doesn't bluff.** If the answer isn't in the notes, the bot is told to say so instead of guessing.
 
 ## Start the app
 
-1. Install [Python](https://www.python.org/downloads/) 3.12 or newer. On Windows, tick
-   **Add Python to PATH** during setup.
-2. Get a free key from [Google AI Studio](https://aistudio.google.com/apikey).
-3. **Windows:** double-click `start.bat`. **Mac or Linux:** run `./start.sh`.
-4. Paste your key when asked. The app opens in your browser.
+1. Install [Python](https://www.python.org/downloads/) 3.12 or newer. On Windows, tick the box
+   that adds Python to PATH.
+2. Get a free Gemini key from [Google AI Studio](https://aistudio.google.com/apikey).
+3. On this page, click **Code**, then **Download ZIP**, and unzip it.
+4. Start it:
+   - **Windows:** double-click `start.bat`. When Notepad opens, paste your key right after
+     `GOOGLE_API_KEY=`, save, and close Notepad.
+   - **Mac or Linux:** open a terminal in the project folder, run `bash start.sh`, and paste
+     your key when asked.
 
-No PDF ready? Tick "Use the sample notes" and ask "What is a foreign key?"
+The first start takes a few minutes because it installs what the app needs. If the window asks
+for an email, press Enter to skip it. The app then opens in your browser.
+
+Next time, only step 4 is needed, and your key is already saved.
+
+## Try the sample notes
+
+No PDF ready? Tick **Use the sample notes**. They cover database basics, and this table lets you
+check the bot's answers:
+
+| Ask this | Where the answer is |
+|---|---|
+| What is a foreign key? | Page 1 |
+| What is second normal form? | Page 2 |
+| What does ACID mean? | Page 3 |
+| Why do indexes make writes slower? | Page 4 |
+| Who invented the telephone? | Not in the notes, and the bot should say so |
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[Your PDF] --> B[Read each page]
+    B --> C[Find the 2 closest pages]
+    Q[Your question] --> C
+    C --> D[Gemini reads those pages]
+    D --> E[Answer with page number]
+```
+
+1. **Read:** take the text out of each page of the PDF.
+2. **Search:** turn each page into an embedding, a list of numbers that stands for its meaning,
+   and pick the 2 pages closest to the question.
+3. **Answer:** give Gemini only those pages and the question.
+
+This method is called RAG (Retrieval-Augmented Generation): search first, then answer.
+
+## Good to know
+
+- **Each question stands alone.** The bot doesn't remember earlier ones, so ask "What is a
+  foreign key used for?" and not "What is it used for?"
+- **Notes aren't kept.** Closing or refreshing the page clears them, so upload the PDF again.
+- **Your notes go to Google.** Gemini needs their text to find and write answers. With a free
+  key, Google may use that text to improve its products, so don't upload anything private.
+- **Gemini can make mistakes.** Use the page number to check.
 
 ## Files
 
 | File | What it does |
 |---|---|
-| `app.py` | The web page: upload and chat |
+| `app.py` | The web page: upload, chat and error messages |
 | `notes_bot.py` | Reads the PDF, finds the right pages, gets the answer |
+| `start.bat`, `start.sh` | Set everything up and start the app |
 | `sample_notes/` | A small PDF to try |
-
-## Limits
-
-- It can't read scanned PDFs, because they are pictures of text.
-- It forgets the notes when you close the app.
-- Gemini can make mistakes, so use the page number to check.
