@@ -1,0 +1,3 @@
+[server]
+# Skip the "Email:" question Streamlit asks on the very first start.
+showEmailPrompt = false

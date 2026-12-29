@@ -23,8 +23,8 @@ own notes with the page number, so you can check it.
    - **Mac or Linux:** open a terminal in the project folder, run `bash start.sh`, and paste
      your key when asked.
 
-The first start takes a few minutes because it installs what the app needs. If the window asks
-for an email, press Enter to skip it. The app then opens in your browser.
+The first start takes a few minutes because it installs what the app needs. The app then opens
+in your browser.
 
 Next time, only step 4 is needed, and your key is already saved.
 
