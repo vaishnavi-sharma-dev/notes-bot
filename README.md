@@ -74,6 +74,8 @@ This method is called RAG (Retrieval-Augmented Generation): search first, then a
 - **Each question stands alone.** The bot doesn't remember earlier ones, so ask "What is a
   foreign key used for?" and not "What is it used for?"
 - **Notes aren't kept.** Closing or refreshing the page clears them, so upload the PDF again.
+- **Only you can open it.** The app runs on your computer, and others on the same Wi-Fi can't
+  reach it.
 - **Your notes go to Google.** Gemini needs their text to find and write answers. With a free
   key, Google may use that text to improve its products, so don't upload anything private.
 - **Gemini can make mistakes.** Use the page number to check.

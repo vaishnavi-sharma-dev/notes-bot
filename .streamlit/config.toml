@@ -1,3 +1,6 @@
 [server]
 # Skip the "Email:" question Streamlit asks on the very first start.
 showEmailPrompt = false
+
+# Only this computer can open the app, not others on the same Wi-Fi.
+address = "localhost"
