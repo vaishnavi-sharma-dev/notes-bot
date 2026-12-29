@@ -26,10 +26,24 @@ def build_store(pages):
     return store
 
 
-def ask(store, question):
-    """Find the 2 closest pages, then let Gemini answer using only those pages."""
+def ask(store, question, earlier=()):
+    """Find the closest pages, then let Gemini answer using only those pages.
+
+    earlier is the recent chat, so follow-ups like "explain that more simply" work.
+    """
+    pages = store.similarity_search(question, k=2)
+
+    chat = ""
+    if earlier:
+        # A follow-up may not name its topic, so search for the recent questions too.
+        recent = " ".join(message["text"] for message in earlier if message["role"] == "user")
+        pages += [page for page in store.similarity_search(recent, k=2) if page not in pages]
+        chat = "Earlier chat (use it only to understand the question):\n"
+        for message in earlier:
+            chat += f"{message['role']}: {message['text']}\n"
+
     notes = ""
-    for page in store.similarity_search(question, k=2):
+    for page in pages:
         notes += f"Page {page.metadata['page']}:\n{page.page_content}\n\n"
 
     prompt = f"""Answer the question using only the notes below.
@@ -38,6 +52,7 @@ If the answer is not in the notes, reply only: This is not in the notes.
 
 Notes:
 {notes}
+{chat}
 Question: {question}"""
 
     gemini = ChatGoogleGenerativeAI(model="gemini-3.8-flash")
