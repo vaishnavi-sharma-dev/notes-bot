@@ -3,4 +3,4 @@ langchain-google-genai==4.6.1
 pypdf==7.4.2
 python-dotenv==1.2.5
 streamlit==1.69.0
-numpy
+numpy==2.6.0
