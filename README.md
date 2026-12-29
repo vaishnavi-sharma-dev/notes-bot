@@ -89,3 +89,16 @@ This method is called RAG (Retrieval-Augmented Generation): search first, then a
 | `notes_bot.py` | Reads the PDF, finds the right pages, gets the answer |
 | `start.bat`, `start.sh` | Set everything up and start the app |
 | `sample_notes/` | A small PDF to try |
+| `tests/` | Checks that the app still works after a change |
+
+## Run the tests
+
+The tests use a stand-in for Gemini, so they need no key. Start the app once first, so that
+everything is installed. Then run this in the project folder:
+
+```
+.venv\Scripts\python -m pip install pytest
+.venv\Scripts\python -m pytest
+```
+
+On Mac or Linux, write `.venv/bin/python` instead.
