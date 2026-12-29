@@ -46,7 +46,7 @@ check the bot's answers:
 ```mermaid
 flowchart LR
     A[Your PDF] --> B[Read each page]
-    B --> C[Find the 2 closest pages]
+    B --> C[Find the closest pages]
     Q[Your question] --> C
     C --> D[Gemini reads those pages]
     D --> E[Answer with page number]
@@ -54,8 +54,9 @@ flowchart LR
 
 1. **Read:** take the text out of each page of the PDF.
 2. **Search:** turn each page into an embedding, a list of numbers that stands for its meaning,
-   and pick the 2 pages closest to the question.
-3. **Answer:** give Gemini only those pages and the question.
+   and pick the 2 pages closest to the question. For a follow-up, also pick the pages that fit
+   your recent questions.
+3. **Answer:** give Gemini those pages, the recent chat and the question.
 
 This method is called RAG (Retrieval-Augmented Generation): search first, then answer.
 
@@ -71,8 +72,8 @@ This method is called RAG (Retrieval-Augmented Generation): search first, then a
 
 ## Good to know
 
-- **Each question stands alone.** The bot doesn't remember earlier ones, so ask "What is a
-  foreign key used for?" and not "What is it used for?"
+- **It remembers the last 3 questions.** So you can ask "Explain that more simply". For anything
+  older, name the topic again.
 - **Notes aren't kept.** Closing or refreshing the page clears them, so upload the PDF again.
 - **Only you can open it.** The app runs on your computer, and others on the same Wi-Fi can't
   reach it.

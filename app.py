@@ -51,7 +51,8 @@ if question:
     st.chat_message("user").write(question)
     try:
         with st.spinner("Looking in your notes..."):
-            answer = ask(st.session_state.store, question)
+            recent = st.session_state.messages[-6:]  # the last 3 questions and answers
+            answer = ask(st.session_state.store, question, recent)
     except Exception as error:
         print("Gemini error:", error)
         answer = "Gemini couldn't answer just now. Wait a minute and try again."
