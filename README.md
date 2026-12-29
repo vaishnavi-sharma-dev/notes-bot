@@ -59,6 +59,16 @@ flowchart LR
 
 This method is called RAG (Retrieval-Augmented Generation): search first, then answer.
 
+## If something goes wrong
+
+| You see | Do this |
+|---|---|
+| The Gemini key is missing | Open the `.env` file, paste your key after `GOOGLE_API_KEY=`, save, and start the app again. |
+| No text found | The PDF is a scan, which is a picture of text. Use a PDF whose text you can select. |
+| Could not read the notes | Check that the PDF has no password and that your key is correct. |
+| Gemini couldn't answer just now | Wait a minute and try again. Free keys limit how often you can ask. |
+| 'python' is not recognized | Install Python again and tick the box that adds it to PATH. |
+
 ## Good to know
 
 - **Each question stands alone.** The bot doesn't remember earlier ones, so ask "What is a
