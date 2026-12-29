@@ -2,6 +2,13 @@
 cd /d "%~dp0"
 
 if not exist .venv (
+    python --version >nul 2>&1
+    if errorlevel 1 (
+        echo Python was not found. Install it from https://www.python.org/downloads/
+        echo and tick the box that adds Python to PATH. Then open this file again.
+        pause
+        exit /b 1
+    )
     echo Setting up for the first time. This takes a few minutes...
     python -m venv .venv
 )

@@ -67,7 +67,7 @@ This method is called RAG (Retrieval-Augmented Generation): search first, then a
 | No text found | The PDF is a scan, which is a picture of text. Use a PDF whose text you can select. |
 | Could not read the notes | Check that the PDF has no password and that your key is correct. |
 | Gemini couldn't answer just now | Wait a minute and try again. Free keys limit how often you can ask. |
-| 'python' is not recognized | Install Python again and tick the box that adds it to PATH. |
+| Python was not found | Install Python, tick the box that adds it to PATH, and start the app again. |
 
 ## Good to know
 
